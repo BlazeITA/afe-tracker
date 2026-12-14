@@ -790,7 +790,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   'use strict';
   const KEY = 'afe-depositi-v1', UI = 'afe-depositi-ui';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  let S = {}, U = { view: 'shop', hide: false, diff: 0 };
+  let S = {}, U = { view: 'shop', hide: false, diff: 1 };   // prima apertura: Facile · Normale; poi resta l'ultima scelta
   let canStore = true;
   try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); U = Object.assign(U, JSON.parse(localStorage.getItem(UI) || '{}')); }
   catch (e) { canStore = false; }
