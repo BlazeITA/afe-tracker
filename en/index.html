@@ -10,6 +10,10 @@
 <script>(function () { try { var K = 'afe-depositi-ui', u = JSON.parse(localStorage.getItem(K) || '{}'), L = 'en', A = {"it": "../", "en": "./"};
   if (!u.lang) { u.lang = /^it\b/i.test(navigator.language || '') ? 'it' : 'en'; localStorage.setItem(K, JSON.stringify(u)); }
   if (u.lang !== L && A[u.lang]) location.replace(A[u.lang]); } catch (e) {} })();</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0e13'/%3E%3Cpath d='M14 22h36v26H14z' fill='none' stroke='%23f5a524' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M14 30h36M32 30v8' stroke='%23f5a524' stroke-width='5'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -802,10 +806,11 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   'use strict';
   const KEY = 'afe-depositi-v1', UI = 'afe-depositi-ui', LANG = 'en', ALT = {"it": "../", "en": "./"};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  let S = {}, U = { view: 'shop', hide: false, diff: 1 };   // prima apertura: Facile · Normale; poi resta l'ultima scelta
+  let S = {}, U = { view: 'shop', hide: false, diff: 1, howAll: false };   // prima apertura: Facile · Normale; poi resta l'ultima scelta
   let canStore = true;
   try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); U = Object.assign(U, JSON.parse(localStorage.getItem(UI) || '{}')); }
   catch (e) { canStore = false; }
+  if (U.cfg !== 2) { U.howAll = false; U.cfg = 2; }   // nuova impostazione predefinita: spiegazioni chiuse
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(UI, JSON.stringify(U)); } catch (e) {} if (window.AFE_SYNC) window.AFE_SYNC.push(S); };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = v => (Math.round(v * 10) / 10).toString() + '%';
@@ -1458,5 +1463,6 @@ btn.addEventListener('click', async () => {
   }
 });
 </script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}));</script>
 </body>
 </html>
