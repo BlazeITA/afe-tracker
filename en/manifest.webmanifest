@@ -1,14 +1,14 @@
 {
  "id": "./",
- "name": "Unlocks · Aliens: Fireteam Elite",
- "short_name": "AFE Unlocks",
- "description": "Shop, mission rewards and hidden caches",
+ "name": "AFE - Tracker",
+ "short_name": "AFE - Tracker",
+ "description": "Shop, mission rewards and hidden caches of Aliens: Fireteam Elite",
  "lang": "en",
  "start_url": "./",
  "scope": "../",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#14293e",
+ "background_color": "#12151c",
  "theme_color": "#0a0e13",
  "icons": [
   {

@@ -1,14 +1,14 @@
 {
  "id": "./",
- "name": "Sblocchi · Aliens: Fireteam Elite",
- "short_name": "AFE Sblocchi",
- "description": "Negozio, ricompense missioni e casse nascoste",
+ "name": "AFE - Tracker",
+ "short_name": "AFE - Tracker",
+ "description": "Negozio, ricompense missioni e casse nascoste di Aliens: Fireteam Elite",
  "lang": "it",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#14293e",
+ "background_color": "#12151c",
  "theme_color": "#0a0e13",
  "icons": [
   {
