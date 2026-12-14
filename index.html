@@ -109,6 +109,15 @@ main { padding: 4px 0 40px; }
 #g-acc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #g-perk { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
 .card.wide { grid-column: 1 / -1; }
+/* riquadri richiudibili (telefono e computer) */
+.card.colable > .ch { cursor: pointer; padding-right: 26px; position: relative; -webkit-tap-highlight-color: transparent; }
+.card.colable > .ch::after { content: ""; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--mut);
+                             border-bottom: 2px solid var(--mut); transform: translateY(-75%) rotate(45deg); transition: transform .2s; }
+.card.colable.col > .ch::after { transform: translateY(-50%) rotate(-45deg); }
+.card.colable > .ch:hover::after { border-color: var(--tx); }
+.card.col > :not(.ch):not(.barlab):not(.bar) { display: none !important; }
+.card.col .bar { margin-bottom: 2px; }
+.grid:has(> .card.col) { grid-auto-rows: auto; }
 .st-mob { display: none; }
 @media (min-width: 1001px) {
   [data-wd="c"] .wrap { max-width: 1100px; }
@@ -448,6 +457,9 @@ main { zoom: var(--fz, 1); }
 .dd i.y { color: #0a0e13; background: var(--k); }
 .dd i.cur { box-shadow: 0 0 0 1.5px #fff; }
 .dd i { width: auto; min-width: 18px; padding: 0 3px; }
+.cred { padding: 8px 0 4px; display: grid; gap: 6px; font-size: 13px; color: var(--mut); line-height: 1.45; }
+.cred b { color: var(--tx); font-weight: 600; } .cred i { font-style: normal; color: var(--tx); }
+.cred-v { font-size: 12px; color: var(--dim); }
 .slg { font-size: 11px; color: var(--dim); margin-top: 12px; }
 
 /* ---------- tablet ---------- */
@@ -587,17 +599,11 @@ main { zoom: var(--fz, 1); }
   .ch { gap: 10px; margin-bottom: 6px; }
   .num { font-size: 22px; min-width: 26px; }
   .cn { font-size: 15.5px; }
-  .sub { font-size: 10.5px; letter-spacing: .6px; }
-  .cc b { font-size: 18px; } .cc.big b { font-size: 20px; } .cc span { font-size: 10.5px; }
-  .ms i { font-size: 11px; }
-  .tag { font-size: 10.5px; }
-  .card.colable > .ch { cursor: pointer; padding-right: 22px; position: relative; -webkit-tap-highlight-color: transparent; }
-  .card.colable > .ch::after { content: ""; position: absolute; right: 4px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--mut);
-                               border-bottom: 2px solid var(--mut); transform: translateY(-75%) rotate(45deg); transition: transform .2s; }
-  .card.colable.col > .ch::after { transform: translateY(-50%) rotate(-45deg); }
-  .card.col > :not(.ch):not(.barlab):not(.bar) { display: none !important; }
-  .card.col .bar { margin-bottom: 2px; }
-  .barlab { font-size: 11.5px; }
+  .sub { font-size: 12px; letter-spacing: .6px; }
+  .cc b { font-size: 18px; } .cc.big b { font-size: 20px; } .cc span { font-size: 12px; }
+  .ms i { font-size: 12px; }
+  .tag { font-size: 11.5px; }
+  .barlab { font-size: 12px; }
 
   /* righe compatte */
   .row { grid-template-columns: var(--tap) 40px minmax(0,1fr) 46px; gap: 8px; min-height: 44px; padding: 4px 0; row-gap: 0; }
@@ -683,8 +689,8 @@ main { zoom: var(--fz, 1); }
   <div class="wrap">
     <div class="brand"><div class="eyebrow">Aliens: Fireteam Elite</div><h1><span id="h1t">Negozio</span> <span id="ttl">· crediti</span></h1></div>
     <div class="tabs" role="tablist">
-      <button role="tab" id="t-shop" aria-selected="true" data-view="shop"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Negozio<em>88</em></button>
-      <button role="tab" id="t-floor" aria-selected="false" data-view="floor"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0v8c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor"/></svg><span class="lbl-long">Ricompense missioni</span><span class="lbl-short">Missioni</span><em>15</em></button>
+      <button role="tab" id="t-floor" aria-selected="true" data-view="floor"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0v8c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor"/></svg><span class="lbl-long">Ricompense missioni</span><span class="lbl-short">Missioni</span><em>15</em></button>
+      <button role="tab" id="t-shop" aria-selected="false" data-view="shop"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Negozio<em>88</em></button>
       <button role="tab" id="t-acc" aria-selected="false" data-view="acc"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18"/><path d="M5 9V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"/><path d="M11 12h2v3h-2z"/></svg><span class="lbl-long">Casse nascoste</span><span class="lbl-short">Casse</span><em>45</em></button>
       <button type="button" class="tset js-set"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Impostazioni</button>
     </div>
@@ -799,10 +805,18 @@ main { zoom: var(--fz, 1); }
     <div class="dlg-h"><h2 id="set-t">Impostazioni</h2><button type="button" class="x" id="set-x" aria-label="Chiudi">×</button></div>
     <div class="st-g st-sync"><div class="sg">Account</div>
       <div class="st-r"><div><b>Sincronizzazione</b><small id="set-sy">Accedi per avere le stesse spunte su telefono e computer.</small></div><button type="button" class="cp" id="set-syb">Apri</button></div></div>
-    <div class="sg">Cosa mostrare</div><div class="st-r"><div><b>Ho il DLC Patogeno</b><small>Se lo spegni, la campagna 5 e le armi DLC spariscono e non contano nei progressi.</small></div><button type="button" class="tg" role="switch" data-k="dlc" aria-checked="false" aria-label="Ho il DLC Patogeno"></button></div><div class="st-r"><div><b>Nascondi ciò che ho già</b><small>Toglie dalle liste gli oggetti spuntati e le missioni completate.</small></div><button type="button" class="tg" role="switch" data-k="hide" aria-checked="false" aria-label="Nascondi ciò che ho già"></button></div><div class="st-r"><div><b>Mostra sempre le spiegazioni</b><small>Apre da sola la tendina «Spiegazioni e legende» in ogni pagina.</small></div><button type="button" class="tg" role="switch" data-k="howAll" aria-checked="false" aria-label="Mostra sempre le spiegazioni"></button></div><div class="sg">Aspetto</div><div class="st-r st-c"><div><b>Dimensione del testo</b><small>Ingrandisce o rimpicciolisce le liste.</small></div><div class="seg" data-k="fs"><button type="button" data-v="s">Piccolo</button><button type="button" data-v="m">Normale</button><button type="button" data-v="l">Grande</button></div></div><div class="st-r st-c st-desk"><div><b>Larghezza su computer</b><small>Ampia affianca più riquadri sugli schermi grandi; Compatta ne affianca meno.</small></div><div class="seg" data-k="wd"><button type="button" data-v="c">Compatta</button><button type="button" data-v="m">Normale</button><button type="button" data-v="w">Ampia</button></div></div><div class="st-r st-c st-mob"><div><b>Riquadri su telefono</b><small>Come trovi i riquadri quando apri una pagina.</small></div><div class="seg" data-k="colOpen"><button type="button" data-v="0">Chiusi</button><button type="button" data-v="1">Aperti</button></div></div><div class="st-r st-c"><div><b>Pagina iniziale</b><small>Quale pagina vedi quando apri il sito.</small></div><div class="seg" data-k="start"><button type="button" data-v="last">Ultima</button><button type="button" data-v="shop">Negozio</button><button type="button" data-v="floor">Missioni</button><button type="button" data-v="acc">Casse</button></div></div><div class="sg">Progressi</div>
+    <div class="sg">Cosa mostrare</div><div class="st-r"><div><b>Ho il DLC Patogeno</b><small>Se lo spegni, la campagna 5 e le armi DLC spariscono e non contano nei progressi.</small></div><button type="button" class="tg" role="switch" data-k="dlc" aria-checked="false" aria-label="Ho il DLC Patogeno"></button></div><div class="st-r"><div><b>Nascondi ciò che ho già</b><small>Toglie dalle liste gli oggetti spuntati e le missioni completate.</small></div><button type="button" class="tg" role="switch" data-k="hide" aria-checked="false" aria-label="Nascondi ciò che ho già"></button></div><div class="st-r"><div><b>Mostra sempre le spiegazioni</b><small>Apre da sola la tendina «Spiegazioni e legende» in ogni pagina.</small></div><button type="button" class="tg" role="switch" data-k="howAll" aria-checked="false" aria-label="Mostra sempre le spiegazioni"></button></div><div class="sg">Aspetto</div><div class="st-r st-c"><div><b>Dimensione del testo</b><small>Ingrandisce o rimpicciolisce le liste.</small></div><div class="seg" data-k="fs"><button type="button" data-v="s">Piccolo</button><button type="button" data-v="m">Normale</button><button type="button" data-v="l">Grande</button></div></div><div class="st-r st-c st-desk"><div><b>Larghezza su computer</b><small>Ampia affianca più riquadri sugli schermi grandi; Compatta ne affianca meno.</small></div><div class="seg" data-k="wd"><button type="button" data-v="c">Compatta</button><button type="button" data-v="m">Normale</button><button type="button" data-v="w">Ampia</button></div></div><div class="st-r st-c"><div><b>Riquadri all'apertura</b><small>Come trovi i riquadri ogni volta che apri il sito.</small></div><div class="seg" data-k="colOpen"><button type="button" data-v="0">Chiusi</button><button type="button" data-v="1">Aperti</button></div></div><div class="st-r st-c"><div><b>Pagina iniziale</b><small>Quale pagina vedi quando apri il sito.</small></div><div class="seg" data-k="start"><button type="button" data-v="last">Ultima</button><button type="button" data-v="floor">Missioni</button><button type="button" data-v="shop">Negozio</button><button type="button" data-v="acc">Casse</button></div></div><div class="sg">Progressi</div>
     <div class="st-r st-c"><div><b>Trasferisci con un codice</b><small>Senza account: copia un codice di 20 caratteri e inseriscilo sull'altro dispositivo.</small></div>
       <div class="st-bs"><button type="button" class="cp" data-act="export">Esporta</button><button type="button" class="cp" data-act="import">Importa</button></div></div>
     <div class="st-r"><div><b>Azzera le spunte</b><small id="set-rs">Toglie tutte le spunte della pagina che stai guardando.</small></div><button type="button" class="cp danger" data-act="reset">Azzera</button></div>
+    <div class="sg">Crediti</div>
+    <div class="cred">
+      <p><b>Creato da BlazeITA</b></p>
+      <p>Dati, nomi e immagini estratti dai file del gioco <i>Aliens: Fireteam Elite</i> di Cold Iron Studios.</p>
+      <p>Sito di fan non ufficiale, senza legami con Cold Iron Studios, Focus Entertainment o 20th Century Studios. <i>Alien</i> e <i>Aliens</i> sono marchi dei rispettivi proprietari.</p>
+      <p>Realizzato con l'aiuto di Claude (Anthropic).</p>
+      <p class="cred-v">Ultimo aggiornamento: 14/12/2026</p>
+    </div>
   </div>
 </dialog>
 <dialog id="src" aria-labelledby="src-t">
@@ -820,11 +834,12 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   'use strict';
   const KEY = 'afe-depositi-v1', UI = 'afe-depositi-ui', LANG = 'it', ALT = {"it": "./", "en": "en/"};
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  let S = {}, U = { view: 'shop', hide: false, diff: 1, howAll: false };   // prima apertura: Facile · Normale; poi resta l'ultima scelta
+  let S = {}, U = { view: 'floor', hide: false, diff: 1, howAll: false };   // prima apertura: Facile · Normale; poi resta l'ultima scelta
   let canStore = true;
   try { S = JSON.parse(localStorage.getItem(KEY) || '{}'); U = Object.assign(U, JSON.parse(localStorage.getItem(UI) || '{}')); }
   catch (e) { canStore = false; }
-  if (U.cfg !== 2) { U.howAll = false; U.cfg = 2; }   // nuova impostazione predefinita: spiegazioni chiuse
+  if (U.cfg !== 2) { U.howAll = false; U.cfg = 2; }
+  U.open = {};   // a ogni apertura i riquadri ripartono come da impostazione (chiusi di default)   // nuova impostazione predefinita: spiegazioni chiuse
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(UI, JSON.stringify(U)); } catch (e) {} if (window.AFE_SYNC) window.AFE_SYNC.push(S); };
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmt = v => (Math.round(v * 10) / 10).toString().replace('.', ',') + '%';
@@ -1136,7 +1151,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   function applyCol(q) {   // su telefono i riquadri partono chiusi; con una ricerca si aprono tutti
     const o = U.open || {};
     $$('#g-shop > .card, #g-floor > .card, #g-acc > .card, #g-fpool > .card, #g-fpool2 > .card').forEach(c => {
-      c.classList.add('colable'); c.classList.toggle('col', mq.matches && !q && (!U.colOpen) !== !!o[colKey(c)]);
+      c.classList.add('colable'); c.classList.toggle('col', !q && (!U.colOpen) !== !!o[colKey(c)]);
     });
   }
   function filter() {
@@ -1175,7 +1190,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   function navFade() { const n = $('#cnav'); n.classList.toggle('fl', n.scrollLeft > 4); n.classList.toggle('fr', n.scrollLeft + n.clientWidth < n.scrollWidth - 4); }
   function setView(v) {
     if (v === 'perk') v = 'acc';
-    if (!TITLE[v]) v = 'shop';
+    if (!TITLE[v]) v = 'floor';
     U.view = v; save();
     $$('.tabs button[data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
     Object.keys(TITLE).forEach(k => $('#v-' + k).hidden = k !== v);
@@ -1195,7 +1210,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   document.addEventListener('click', e => {
     const sb = e.target.closest('[data-src]');
     if (sb) { e.preventDefault(); openSrc(sb.dataset.src); return; }
-    const chd = mq.matches && e.target.closest('.card.colable > .ch');
+    const chd = !e.target.closest('button, a, input, label') && e.target.closest('.card.colable > .ch');
     if (chd) { const k = colKey(chd.parentElement); U.open = U.open || {}; if (U.open[k]) delete U.open[k]; else U.open[k] = 1; save(); filter(); return; }
     const how = e.target.closest('[data-how]');
     if (how) { const v = how.closest('.view'); v.classList.toggle('how'); how.setAttribute('aria-expanded', v.classList.contains('how')); return; }
