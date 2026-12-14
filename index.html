@@ -687,7 +687,7 @@ main { zoom: var(--fz, 1); }
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><div class="eyebrow">Aliens: Fireteam Elite</div><h1><span id="h1t">Negozio</span> <span id="ttl">· crediti</span></h1></div>
+    <div class="brand"><div class="eyebrow">Aliens: Fireteam Elite</div><h1><span id="h1t">Negozio</span> <span id="ttl"></span></h1></div>
     <div class="tabs" role="tablist">
       <button role="tab" id="t-floor" aria-selected="true" data-view="floor"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0v8c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor"/></svg><span class="lbl-long">Ricompense missioni</span><span class="lbl-short">Missioni</span><em>15</em></button>
       <button role="tab" id="t-shop" aria-selected="false" data-view="shop"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Negozio<em>88</em></button>
@@ -1119,7 +1119,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
     cache: { n: 'Casse nascoste', ids: D.order, kind: 'd', ver: '1' } };
   const grpOf = v => v === 'shop' ? 'shop' : v === 'floor' ? 'floor' : 'cache';
   const NAVG = { shop: '#g-shop', floor: '#g-floor', acc: '#g-acc' };
-  const TITLE = { shop: ['Negozio', '· crediti'], floor: ['Ricompense missioni', ''], acc: ['Casse nascoste', '· accessori e perk'] };
+  const TITLE = { shop: ['Negozio', ''], floor: ['Ricompense missioni', ''], acc: ['Casse nascoste', '· accessori e perk'] };
   const DLCX = new Set([...D.sorder.filter(i => D.sitems[i].r === 'DLC'),
     ...D.order.filter(i => { const cs = D.camps.filter(c => c.it.some(x => x[0] === i)); return cs.length && cs.every(c => c.dlc); }),
     ...D.morder.filter(m => D.floor.missions.find(x => x.id === m).c === 5).map(m => DK.map(k => m + ':' + k)).flat()]);
