@@ -217,7 +217,21 @@ dialog { width: min(520px, calc(100vw - 24px)); }
 .dlg-b { display: flex; justify-content: flex-end; margin-top: 8px; }
 .btn-p { font: 700 14px var(--fh); background: var(--acc); color: #0a0e13; border-radius: 10px; padding: 11px 22px; }
 @media (max-width: 720px) { #dlg-code { font-size: 18px; letter-spacing: 0; } }
-.howto, .cpool, .whm, .tabs .ti, .nl { display: none; }
+.cpool, .whm, .tabs .ti, .nl { display: none; }
+.howto { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px; margin-bottom: 10px;
+         border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font: 600 13px var(--fh); color: var(--mut); }
+.howto::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg) translate(-2px, -2px); }
+.view.how .howto::after { transform: rotate(-135deg); }
+.howto { font-size: 13.5px; cursor: pointer; max-width: 100%; }
+.howto:hover { color: var(--tx); border-color: var(--line2); }
+.view:not(.how) .howc, .view:not(.how) .hc { display: none !important; }
+.howc { margin-bottom: 14px; }
+.howc > .legend { margin-top: 12px; padding-top: 12px; }
+.howc .facts { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 0; }
+.howc .flow, .howc .diffc { margin-bottom: 0; }
+.fact.keep { margin-bottom: 10px; }
+.fact.keep span { display: block; }
+.brand h1 { text-transform: uppercase; letter-spacing: .6px; }
 .intro { font-size: 14px; color: var(--mut); margin: 2px 0 14px; max-width: 900px; line-height: 1.5; }
 .intro b { color: var(--tx); font-weight: 600; }
 main { zoom: var(--fz, 1); }
@@ -340,6 +354,7 @@ main { zoom: var(--fz, 1); }
 .fm { font: 700 10px/16px var(--fh); display: inline-flex; align-items: center; gap: 4px; padding: 0 7px 0 5px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; letter-spacing: .3px;
       color: #8cc8ff; background: rgba(78,168,255,.14); box-shadow: inset 0 0 0 1px rgba(78,168,255,.55); cursor: pointer; font-style: normal; }
 .fm svg { width: 11px; height: 11px; flex: none; }
+.fm.lg { white-space: nowrap; flex: none; }
 .fm:hover { background: rgba(78,168,255,.26); color: #cfe7ff; }
 .fm.off { display: none; }
 .done .fm { opacity: .5; }
@@ -479,15 +494,34 @@ main { zoom: var(--fz, 1); }
   .sl { grid-template-columns: 1fr; gap: 4px; }
 }
 
+
+/* ---------- intestazione: schede principali ben visibili ---------- */
+.top .wrap { height: auto; flex-wrap: wrap; gap: 0 12px; padding-top: 10px; padding-bottom: 0; }
+.brand { flex: 1 1 auto; }
+.prog { margin-left: auto; }
+.setb { margin-left: 0; }
+.tabs { order: 5; flex: 1 1 100%; width: 100%; margin: 10px 0 0; padding: 0; gap: 0; background: none; border: 0; border-radius: 0; }
+.tabs button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 10px 11px; border-radius: 0;
+               font: 700 14px var(--fh); letter-spacing: 1.4px; text-transform: uppercase; color: var(--mut); border-bottom: 3px solid transparent; }
+.tabs button:hover { color: var(--tx); background: rgba(255,255,255,.03); }
+.tabs .ti { display: block; width: 20px; height: 20px; stroke: currentColor; }
+.tabs button em { font: 700 11px var(--fh); letter-spacing: 0; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.08); opacity: 1; margin-left: 0; }
+.tabs button[aria-selected="true"] { background: linear-gradient(180deg, transparent, rgba(245,165,36,.13)); color: var(--acc); border-bottom-color: var(--acc); }
+.tabs button[aria-selected="true"] em { background: var(--acc); color: #0a0e13; }
+.tset { display: none !important; }
 /* ================= telefono: versione compatta ================= */
 @media (max-width: 720px) {
+  .tabs button { text-transform: none; letter-spacing: 0; border-bottom: 0; font: 600 11px var(--fh); gap: 2px; }
+  .tset { display: flex !important; }
+  .setb { display: none; }
+  .top .sync { height: 36px; width: 36px; padding: 0; justify-content: center; }
+  .search { flex: 1 1 100%; max-width: none; }
+  .howto { margin-bottom: 10px; }
   #ttl { display: none; }
   .intro { font-size: 13.5px; margin: 0 0 10px; }
   .fact { display: block; }
   .fact b { white-space: normal; margin-bottom: 3px; }
   .fact span { display: block; }
-  .setb { padding: 0; width: 38px; justify-content: center; margin-left: 0; }
-  .setb span { display: none; }
   .cnav a { padding: 5px 10px 5px 8px; gap: 6px; }
   .cnav a i { width: 9px; height: 9px; font-size: 0; }
   .cnav a .nl { display: inline; font: 700 11.5px var(--fh); font-style: normal; letter-spacing: .8px; text-transform: uppercase; color: var(--tx); }
@@ -517,13 +551,6 @@ main { zoom: var(--fz, 1); }
   .difh { margin: -2px 0 10px; }
 
   /* "Come funziona": spiegazioni nascoste finché non le apri */
-  .howto { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 12px; margin-bottom: 10px;
-           border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font: 600 13px var(--fh); color: var(--mut); }
-  .howto::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--mut); border-bottom: 2px solid var(--mut); transform: rotate(45deg) translate(-2px, -2px); }
-  .view.how .howto::after { transform: rotate(-135deg); }
-  .view:not(.how) .flow, .view:not(.how) .diffc, .view:not(.how) .legend, .view:not(.how) .fact:not(.keep) { display: none !important; }
-  .view:not(.how) .facts { margin-bottom: 10px; }
-  #v-acc:not(.how) .facts { display: none; }
   .fact.keep { padding: 8px 12px; }
 
   /* riquadri richiudibili */
@@ -629,10 +656,13 @@ main { zoom: var(--fz, 1); }
     <div class="brand"><div class="eyebrow">Aliens: Fireteam Elite</div><h1><span id="h1t">Negozio</span> <span id="ttl">· crediti</span></h1></div>
     <div class="tabs" role="tablist">
       <button role="tab" id="t-shop" aria-selected="true" data-view="shop"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Negozio<em>88</em></button>
-      <button role="tab" id="t-floor" aria-selected="false" data-view="floor"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0v8c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor"/></svg><span class="lbl-long">Fine missione</span><span class="lbl-short">Missioni</span><em>15</em></button>
+      <button role="tab" id="t-floor" aria-selected="false" data-view="floor"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0v8c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor"/></svg><span class="lbl-long">Ricompense missioni</span><span class="lbl-short">Missioni</span><em>15</em></button>
       <button role="tab" id="t-acc" aria-selected="false" data-view="acc"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M3 13h18"/><path d="M5 9V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"/><path d="M11 12h2v3h-2z"/></svg><span class="lbl-long">Casse nascoste</span><span class="lbl-short">Casse</span><em>45</em></button>
+      <button type="button" class="tset js-set"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Impostazioni</button>
     </div>
     <div class="prog" title="Oggetti ottenuti in totale"><div class="ring" id="ring"><b id="ringv">0%</b></div><small><b id="progv">0/88</b><span id="progl">ottenuti</span></small></div>
+    <button class="chip-t sync hidden" id="sync" data-st="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg><span id="syncl">Sincronizza</span></button>
+<button type="button" class="chip-t setb js-set" id="setb" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Impostazioni</span></button>
   </div>
 </header>
 
@@ -640,59 +670,59 @@ main { zoom: var(--fz, 1); }
   <div class="tools">
     <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Cerca un oggetto…" autocomplete="off" aria-label="Cerca"></label>
-    <button class="chip-t sync hidden" id="sync" data-st="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></svg><span id="syncl">Sincronizza</span></button>
-    <button class="chip-t" id="hide" aria-pressed="false"><span class="sw"></span><span><span class="lbl-long">Nascondi </span>ottenuti</span></button>
     <div class="dif" id="difw"><span class="difl">Difficoltà</span><input type="range" id="dif" min="0" max="5" step="1" value="0" aria-label="Difficoltà"><b id="difv">Tutte</b></div>
-    <button type="button" class="chip-t setb" id="setb" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Impostazioni</span></button>
+
   </div>
-  <p class="difh" id="difh"></p>
 </div>
 <div class="cnavw" id="cnavw"><div class="wrap"><nav class="cnav" id="cnav" aria-label="Campagne"></nav></div></div>
 
 <main class="wrap">
   <section class="view" id="v-shop">
     <p class="intro"><b>Cosa puoi comprare con i crediti</b> nel negozio dell'hub. Spunta gli oggetti che hai già: il conto dei crediti che ti mancano si aggiorna da solo.</p>
-    <button type="button" class="howto" data-how><span>Come funziona</span></button>
+    <div class="fact keep"><b id="f-left"></b><span id="f-all" class="hc"></span></div>
+    <button type="button" class="howto" data-how><span>Spiegazioni e legende</span></button>
+    <div class="howc">
     <div class="facts">
-      <div class="fact keep"><b id="f-left"></b><span id="f-all"></span></div>
       <div class="fact"><b>Solo armi, accessori e perk</b><span>Oggetti acquistabili con i crediti nel negozio dell'hub. Esclusi consumabili e cosmetici.</span></div>
       <div class="fact"><b>Legenda prezzi</b><span>Armi 4.800 o 9.600 · Accessori 1.400 · Perk 4.500 (di classe) o 3.000 (universali).</span></div>
     </div>
-    <div class="grid" id="g-shop"></div>
     <div class="legend"><b class="lgt">Legenda</b>
       <span><i class="rq" style="margin:0">S3</i> aggiunto con l'aggiornamento Stagione 3</span>
       <span><i class="rq dlc" style="margin:0">DLC</i> richiede il DLC Patogeno</span>
-      <span><b style="font-family:var(--fh)">4.800<small style="color:var(--mut)"> cr</small></b> prezzo in crediti</span>
       <span><span class="lgck"></span> il Tromboncino si spunta anche nella pagina Casse nascoste</span>
       <span><i class="fm lg" style="margin:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5c2.5-1.6 5-1.6 7 0s4.5 1.6 7 0v8c-2.5 1.6-5 1.6-7 0s-4.5-1.6-7 0z" fill="currentColor"/></svg><span>fine missione</span></i> cade anche a fine missione (è il simbolo della scheda Missioni): toccalo per sapere in quale missione e a quale difficoltà</span>
     </div>
+    </div>
+    <div class="grid" id="g-shop"></div>
   </section>
   <section class="view" id="v-floor" hidden>
-    <p class="intro"><b>Cosa ricevi finendo una missione.</b> Sposta il cursore sulla difficoltà a cui giochi e spunta le missioni che hai completato.</p>
-    <button type="button" class="howto" data-how><span>Come funziona</span></button>
+    <p class="intro" id="intro-floor"></p>
+    <button type="button" class="howto" data-how><span>Spiegazioni e legende</span></button>
+    <div class="howc">
     <section class="card wide diffc qhide" style="--a:#f5a524"><div class="ch"><div class="ct"><div class="cn">Cosa ricevi a ogni difficoltà</div>
       <div class="sub">oltre a esperienza e crediti · ricevi solo ciò che non hai ancora sbloccato</div></div></div><div id="diffs"></div>
       <p class="note" data-dlc>Campagna DLC Patogeno: l'arma arriva a ogni difficoltà e, al posto dei 2 accessori della missione, ne ricevi 1 dalla lista generica.</p></section>
-    <div class="grid" id="g-floor"></div>
-    <h2 class="sec qhide">Premi comuni a tutte le missioni</h2>
-    <div class="grid g2" id="g-fpool"></div>
-    <div class="grid g3" id="g-fpool2"></div>
     <div class="legend"><b class="lgt">Legenda</b>
       <span><span class="lgck"></span> una spunta per missione e per difficoltà: con «Tutte» vedi le 5 caselle N I E F H di ogni missione</span>
       <span><b style="font-family:var(--fh)">50%</b> probabilità tra i 2 accessori della missione (finché nessuno dei due è sbloccato)</span>
     </div>
+    </div>
+    <div class="grid" id="g-floor"></div>
+    <h2 class="sec qhide">Premi comuni a tutte le missioni</h2>
+    <div class="grid g2" id="g-fpool"></div>
+    <div class="grid g3" id="g-fpool2"></div>
   </section>
   <section class="view" id="v-acc" hidden>
     <p class="intro"><b>Le casse nascoste nelle missioni.</b> Ogni cassa ti dà un accessorio della sua campagna; quando li hai sbloccati tutti, inizia a darti dei perk. Spunta ciò che hai già.</p>
-    <button type="button" class="howto" data-how><span>Come funziona</span></button>
+    <button type="button" class="howto" data-how><span>Spiegazioni e legende</span></button>
+    <div class="howc">
     <div class="flow">
-      <div class="step on"><div class="n">1</div><div><b>Un accessorio della campagna</b><span>Ogni cassa ti dà uno degli accessori della campagna che non hai ancora. La difficoltà non conta.</span></div></div>
+      <div class="step"><div class="n">1</div><div><b>Un accessorio della campagna</b><span>Ogni cassa ti dà uno degli accessori della campagna che non hai ancora. La difficoltà non conta.</span></div></div>
       <div class="arr">›</div>
       <div class="step"><div class="n">2</div><div><b>Poi un perk · 5,6% ciascuno</b><span>Sbloccati tutti gli accessori di quella campagna, la cassa ti dà uno dei 18 perk, uguali in tutte le campagne.</span></div></div>
       <div class="arr">›</div>
       <div class="step"><div class="n">3</div><div><b>Infine un consumabile</b><span>Sbloccati anche tutti i perk, la cassa ti dà solo un consumabile casuale.</span></div></div>
     </div>
-    <div class="grid" id="g-acc"></div>
     <div class="legend"><b class="lgt">Legenda</b>
       <span><span class="lg-w"><i style="background:#f5a524;color:#0a0e13">1</i><i style="box-shadow:inset 0 0 0 1.5px #ff6b5b;color:#ff6b5b">3</i><i style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.18)">4</i></span> campagne in cui si trova l'accessorio: piena = questa, bordata = anche in quella</span>
       <span><span class="lgck"></span> una spunta vale in tutte le campagne in cui l'oggetto compare</span>
@@ -701,6 +731,8 @@ main { zoom: var(--fz, 1); }
       <span><span class="kd mod" style="--a:#94a3b8">Modificatore</span> cambia l'abilità indicata</span>
       <span><span class="shp" style="--a:#94a3b8;grid-template-columns:repeat(3,8px)"><i class="on"></i><i class="on"></i><i class="on"></i></span> spazio che occupa sulla scheda perk</span>
     </div>
+    </div>
+    <div class="grid" id="g-acc"></div>
   </section>
   <p class="empty hidden" id="empty">Nessun oggetto corrisponde alla ricerca.</p>
 </main>
@@ -737,7 +769,7 @@ main { zoom: var(--fz, 1); }
     <div class="dlg-h"><h2 id="set-t">Impostazioni</h2><button type="button" class="x" id="set-x" aria-label="Chiudi">×</button></div>
     <div class="st-g st-sync"><div class="sg">Account</div>
       <div class="st-r"><div><b>Sincronizzazione</b><small id="set-sy">Accedi per avere le stesse spunte su telefono e computer.</small></div><button type="button" class="cp" id="set-syb">Apri</button></div></div>
-    <div class="sg">Cosa mostrare</div><div class="st-r"><div><b>Ho il DLC Patogeno</b><small>Se lo spegni, la campagna 5 e le armi DLC spariscono e non contano nei progressi.</small></div><button type="button" class="tg" role="switch" data-k="dlc" aria-checked="false" aria-label="Ho il DLC Patogeno"></button></div><div class="st-r"><div><b>Nascondi ciò che ho già</b><small>Toglie dalle liste gli oggetti spuntati e le missioni completate.</small></div><button type="button" class="tg" role="switch" data-k="hide" aria-checked="false" aria-label="Nascondi ciò che ho già"></button></div><div class="st-r"><div><b>Mostra sempre le spiegazioni</b><small>Su telefono apre da solo «Come funziona» in ogni pagina.</small></div><button type="button" class="tg" role="switch" data-k="howAll" aria-checked="false" aria-label="Mostra sempre le spiegazioni"></button></div><div class="sg">Aspetto</div><div class="st-r st-c"><div><b>Dimensione del testo</b><small>Ingrandisce o rimpicciolisce le liste.</small></div><div class="seg" data-k="fs"><button type="button" data-v="s">Piccolo</button><button type="button" data-v="m">Normale</button><button type="button" data-v="l">Grande</button></div></div><div class="st-r st-c"><div><b>Riquadri su telefono</b><small>Come trovi i riquadri quando apri una pagina.</small></div><div class="seg" data-k="colOpen"><button type="button" data-v="0">Chiusi</button><button type="button" data-v="1">Aperti</button></div></div><div class="st-r st-c"><div><b>Pagina iniziale</b><small>Quale pagina vedi quando apri il sito.</small></div><div class="seg" data-k="start"><button type="button" data-v="last">Ultima vista</button><button type="button" data-v="shop">Negozio</button><button type="button" data-v="floor">Missioni</button><button type="button" data-v="acc">Casse</button></div></div><div class="sg">Progressi</div>
+    <div class="sg">Cosa mostrare</div><div class="st-r"><div><b>Ho il DLC Patogeno</b><small>Se lo spegni, la campagna 5 e le armi DLC spariscono e non contano nei progressi.</small></div><button type="button" class="tg" role="switch" data-k="dlc" aria-checked="false" aria-label="Ho il DLC Patogeno"></button></div><div class="st-r"><div><b>Nascondi ciò che ho già</b><small>Toglie dalle liste gli oggetti spuntati e le missioni completate.</small></div><button type="button" class="tg" role="switch" data-k="hide" aria-checked="false" aria-label="Nascondi ciò che ho già"></button></div><div class="st-r"><div><b>Mostra sempre le spiegazioni</b><small>Apre da sola la tendina «Spiegazioni e legende» in ogni pagina.</small></div><button type="button" class="tg" role="switch" data-k="howAll" aria-checked="false" aria-label="Mostra sempre le spiegazioni"></button></div><div class="sg">Aspetto</div><div class="st-r st-c"><div><b>Dimensione del testo</b><small>Ingrandisce o rimpicciolisce le liste.</small></div><div class="seg" data-k="fs"><button type="button" data-v="s">Piccolo</button><button type="button" data-v="m">Normale</button><button type="button" data-v="l">Grande</button></div></div><div class="st-r st-c"><div><b>Riquadri su telefono</b><small>Come trovi i riquadri quando apri una pagina.</small></div><div class="seg" data-k="colOpen"><button type="button" data-v="0">Chiusi</button><button type="button" data-v="1">Aperti</button></div></div><div class="st-r st-c"><div><b>Pagina iniziale</b><small>Quale pagina vedi quando apri il sito.</small></div><div class="seg" data-k="start"><button type="button" data-v="last">Ultima</button><button type="button" data-v="shop">Negozio</button><button type="button" data-v="floor">Missioni</button><button type="button" data-v="acc">Casse</button></div></div><div class="sg">Progressi</div>
     <div class="st-r st-c"><div><b>Trasferisci con un codice</b><small>Senza account: copia un codice di 20 caratteri e inseriscilo sull'altro dispositivo.</small></div>
       <div class="st-bs"><button type="button" class="cp" data-act="export">Esporta</button><button type="button" class="cp" data-act="import">Importa</button></div></div>
     <div class="st-r"><div><b>Azzera le spunte</b><small id="set-rs">Toglie tutte le spunte della pagina che stai guardando.</small></div><button type="button" class="cp danger" data-act="reset">Azzera</button></div>
@@ -975,7 +1007,11 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
                   : 'Panoramica di tutte le difficoltà · sposta il cursore per vedere solo quella che giochi',
     cache: d => d ? 'Le casse nascoste danno gli stessi pool a ogni difficoltà · <b>fine missione</b> = cade anche giocando a ' + DN[d]
                   : 'Le casse nascoste non cambiano con la difficoltà · scegline una per vedere cosa cade anche a fine missione' };
-  const hint = () => { const f = U.view === 'floor'; $('#difw').classList.toggle('hidden', !f); $('#difh').classList.toggle('hidden', !f); $('#difh').innerHTML = f ? HINT.floor(U.diff) : ''; };
+  const hint = () => {
+    const f = U.view === 'floor', d = U.diff; $('#difw').classList.toggle('hidden', !f);
+    $('#intro-floor').innerHTML = d ? '<b>Cosa ricevi finendo una missione a ' + DN[d] + '.</b> I premi che a questa difficoltà non arrivano sono attenuati. Spunta le missioni che hai completato; riporta il cursore su «Tutte» per vedere tutte le difficoltà insieme.'
+      : '<b>Cosa ricevi finendo una missione.</b> Ora vedi tutte le difficoltà insieme: sposta il cursore su quella a cui giochi per vedere solo i suoi premi, e spunta le missioni che hai completato.';
+  };
   function applyDiff() {
     const d = U.diff = Math.max(0, Math.min(5, +U.diff || 0)), el = $('#dif');
     el.value = d; el.setAttribute('aria-valuetext', DN[d]);
@@ -1025,7 +1061,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
     let h = '<div class="sst" style="--dk:' + DCOL[d] + '">' + (d ? (now.length ? 'A <b>' + DN[d] + '</b> cade a fine missione' : 'A <b>' + DN[d] + '</b> non cade a fine missione')
       : (fl.length ? 'Cade a fine missione in ' + [1, 2, 3, 4, 5].filter(x => fl.some(o => avail(o.k, x))).length + ' difficoltà su 5' : 'Non cade a fine missione')) +
       (S[id] ? ' · <b style="color:#4ade80">già ottenuto ✓</b>' : '') + '</div>';
-    [['Fine missione', fl], ['Negozio', all.filter(o => o.k === 'shop')], ['Casse nascoste', all.filter(o => o.k === 'cache' || o.k === 'cperk')]].forEach(([n, l]) => {
+    [['Ricompense missioni', fl], ['Negozio', all.filter(o => o.k === 'shop')], ['Casse nascoste', all.filter(o => o.k === 'cache' || o.k === 'cperk')]].forEach(([n, l]) => {
       if (l.length) h += '<div class="sg">' + n + '</div>' + l.map(o => srcLine(o, d)).join('');
     });
     if (fl.length) h += '<p class="slg">N Facile · Normale &nbsp; I Intensa &nbsp; E Estrema &nbsp; F Folle &nbsp; H Hardcore</p>';
@@ -1039,11 +1075,11 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   // ---------- stato ----------
   const GRP = {
     shop: { n: 'Negozio', ids: D.sorder, kind: 'b', tag: 10n },
-    floor: { n: 'Fine missione', ids: D.morder.map(m => DK.map(k => m + ':' + k)).flat(), kind: 'b', tag: 11n },
+    floor: { n: 'Ricompense missioni', ids: D.morder.map(m => DK.map(k => m + ':' + k)).flat(), kind: 'b', tag: 11n },
     cache: { n: 'Casse nascoste', ids: D.order, kind: 'd', ver: '1' } };
   const grpOf = v => v === 'shop' ? 'shop' : v === 'floor' ? 'floor' : 'cache';
   const NAVG = { shop: '#g-shop', floor: '#g-floor', acc: '#g-acc' };
-  const TITLE = { shop: ['Negozio', '· crediti'], floor: ['Fine missione', '· ricompense'], acc: ['Casse nascoste', '· accessori e perk'] };
+  const TITLE = { shop: ['Negozio', '· crediti'], floor: ['Ricompense missioni', ''], acc: ['Casse nascoste', '· accessori e perk'] };
   const DLCX = new Set([...D.sorder.filter(i => D.sitems[i].r === 'DLC'),
     ...D.order.filter(i => { const cs = D.camps.filter(c => c.it.some(x => x[0] === i)); return cs.length && cs.every(c => c.dlc); }),
     ...D.morder.filter(m => D.floor.missions.find(x => x.id === m).c === 5).map(m => DK.map(k => m + ':' + k)).flat()]);
@@ -1115,7 +1151,7 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
     if (v === 'perk') v = 'acc';
     if (!TITLE[v]) v = 'shop';
     U.view = v; save();
-    $$('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+    $$('.tabs button[data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
     Object.keys(TITLE).forEach(k => $('#v-' + k).hidden = k !== v);
     $('#h1t').textContent = TITLE[v][0]; $('#ttl').textContent = TITLE[v][1];
     document.documentElement.classList.remove('hdr-hide');
@@ -1136,12 +1172,12 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
     const chd = mq.matches && e.target.closest('.card.colable > .ch');
     if (chd) { const k = colKey(chd.parentElement); U.open = U.open || {}; if (U.open[k]) delete U.open[k]; else U.open[k] = 1; save(); filter(); return; }
     const how = e.target.closest('[data-how]');
-    if (how) { const v = how.closest('.view'), on = v.classList.toggle('how'); $('span', how).textContent = on ? 'Nascondi spiegazioni' : 'Come funziona'; return; }
+    if (how) { const v = how.closest('.view'); v.classList.toggle('how'); how.setAttribute('aria-expanded', v.classList.contains('how')); return; }
     if (e.target.closest('#totop')) { document.documentElement.classList.remove('hdr-hide'); scrollTo({ top: 0, behavior: 'smooth' }); return; }
     const row = e.target.closest('[data-row]');
     if (row && !row.dataset.all && !e.target.closest('.ck, .dck')) { const c = $('.ck', row); if (c) { c.checked = !c.checked; c.dispatchEvent(new Event('change', { bubbles: true })); } }
-    const tab = e.target.closest('.tabs button'); if (tab) setView(tab.dataset.view);
-    if (e.target.closest('#setb')) openSet();
+    const tab = e.target.closest('.tabs button[data-view]'); if (tab) setView(tab.dataset.view);
+    if (e.target.closest('.js-set')) openSet();
     const act = e.target.closest('[data-act]');
     if (act) { closeSet(); ({ export: () => openDlg('export'), import: () => openDlg('import'), reset: doReset })[act.dataset.act](); }
     const t = e.target.closest('#set .tg');
@@ -1152,18 +1188,16 @@ const ICONS = {"Armature_HybridArmature":"data:image/webp;base64,UklGRiAKAABXRUJ
   $('#q').addEventListener('input', filter);
   $('#dif').addEventListener('input', e => { U.diff = +e.target.value; save(); applyDiff(); refresh(); });
   document.addEventListener('keydown', e => { const c = e.target.closest && e.target.closest('.chip[data-src]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSrc(c.dataset.src); } });
-  $('#hide').addEventListener('click', () => { U.hide = !U.hide; save(); applySet(); });
   // ---------- impostazioni ----------
   const setDlg = $('#set'), FS = { s: .92, m: 1, l: 1.12 };
   function applySet() {
     const r = document.documentElement;
     r.classList.toggle('nodlc', !!U.nodlc);
     r.style.setProperty('--fz', FS[U.fs] || 1);
-    $('#hide').setAttribute('aria-pressed', !!U.hide);
     $$('#set .tg').forEach(t => t.setAttribute('aria-checked', t.dataset.k === 'dlc' ? !U.nodlc : !!U[t.dataset.k]));
     $$('#set .seg').forEach(g => { const k = g.dataset.k, v = k === 'colOpen' ? (U.colOpen ? '1' : '0') : (U[k] || ({ fs: 'm', start: 'last' })[k]);
       $$('button', g).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); });
-    $$('.view').forEach(v => { if (U.howAll) v.classList.add('how'); $('[data-how] span', v).textContent = v.classList.contains('how') ? 'Nascondi spiegazioni' : 'Come funziona'; });
+    $$('.view').forEach(v => { if (U.howAll) v.classList.add('how'); $('[data-how]', v).setAttribute('aria-expanded', v.classList.contains('how')); });
     navBuild(); refresh(); spy();
   }
   function openSet() {
